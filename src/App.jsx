@@ -7,15 +7,15 @@ function App() {
   const [task, setTask] = useState("")
   const [list, setList] = useState([])
   const [completed, setCompleted] = useState([])
-  const[time, setTime] = useState(new Date().getHours() + ":" + new Date().getMinutes() +":" + new Date().getSeconds())
+  const [time, setTime] = useState(new Date().getHours() + ":" + new Date().getMinutes() + ":" + new Date().getSeconds())
 
 
   let d = new Date().getDate() + "/" + (new Date().getMonth() + 1) + "/" + new Date().getFullYear()
 
 
-  setInterval(()=>{
-      setTime(new Date().getHours() + ":" + new Date().getMinutes() +":" + new Date().getSeconds())
-    }, 990)
+  setInterval(() => {
+    setTime(new Date().getHours() + ":" + new Date().getMinutes() + ":" + new Date().getSeconds())
+  }, 990)
 
 
   function addTask() {
@@ -34,7 +34,7 @@ function App() {
     setList(updated)
   }
 
-  function completeTask(ind){
+  function completeTask(ind) {
     setCompleted([...completed, list[ind]])
     let updated = list.filter((item, index) => index != ind)
     setList(updated)
@@ -61,34 +61,34 @@ function App() {
         <button id='add-btn' onClick={addTask}>Add Task</button>
 
         <div id="parent">
-          <div id="child1">
+          {list.length != 0 && <div id="child1">
             <h1>Ongoing Tasks:-</h1>
             {list.map((item, index) =>
 
-            <div className='task-list' key={index}>
-              <p>{item}</p>
+              <div className='task-list' key={index}>
+                <p>{item}</p>
 
-              <div id='btns'>
-                <img src="check-mark.png" onClick={()=> completeTask(index)}/>
-                <img src="bin.png" onClick={() => deleteTask(index)} />
+                <div id='btns'>
+                  <img src="check-mark.png" onClick={() => completeTask(index)} />
+                  <img src="bin.png" onClick={() => deleteTask(index)} />
+                </div>
               </div>
-            </div>
 
-          )}
-          </div>
+            )}
+          </div>}
 
-          <div id="child2">
+          {completed.length != 0 && <div id="child2">
             <h1>Completed tasks:-</h1>
 
             {completed.map((item, index) =>
 
-            <div className='task-list' key={index}>
-              <p className='completed-para'>{item}</p>
-            </div>
+              <div className='task-list' key={index}>
+                <p className='completed-para'>{item}</p>
+              </div>
 
-          )}
+            )}
 
-          </div>
+          </div>}
 
         </div>
       </div>
