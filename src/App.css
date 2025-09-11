@@ -11,7 +11,7 @@
     justify-content: center;
 }
 
-input{
+#inp{
     height: 45px;
     width: 300px;
     background-color: white;
@@ -50,4 +50,24 @@ input{
 
 img{
     cursor: pointer;
+}
+
+#btns{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 10px;
+}
+
+
+#parent{
+    display: flex;
+   
+    justify-content: center;
+    column-gap: 50px;
+    flex-wrap: wrap;
+}
+
+.completed-para{
+    text-decoration: line-through;
 }

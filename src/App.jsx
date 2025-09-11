@@ -4,56 +4,94 @@ import { useState } from 'react'
 
 function App() {
 
-  const[task, setTask] = useState("")
-  const[list, setList] = useState([])
+  const [task, setTask] = useState("")
+  const [list, setList] = useState([])
+  const [completed, setCompleted] = useState([])
+  const[time, setTime] = useState(new Date().getHours() + ":" + new Date().getMinutes() +":" + new Date().getSeconds())
 
 
-  let d = new Date().getDate() + "/" + (new Date().getMonth()+1) + "/" + new Date().getFullYear()
+  let d = new Date().getDate() + "/" + (new Date().getMonth() + 1) + "/" + new Date().getFullYear()
 
-  function addTask(){
-      if(task.trim()!='' && task.trim().length>=4){
-        setList([...list, task])
-        setTask('')
-      }
-      else{
-        alert("Please write a proper task")
-        setTask('')
-      }
+
+  setInterval(()=>{
+      setTime(new Date().getHours() + ":" + new Date().getMinutes() +":" + new Date().getSeconds())
+    }, 990)
+
+
+  function addTask() {
+    if (task.trim() != '' && task.trim().length >= 4) {
+      setList([...list, task])
+      setTask('')
+    }
+    else {
+      alert("Please write a proper task")
+      setTask('')
+    }
   }
 
-  function deleteTask(ind){
-     let updated = list.filter((item,index)=> index!=ind)
-     setList(updated)
+  function deleteTask(ind) {
+    let updated = list.filter((item, index) => index != ind)
+    setList(updated)
+  }
+
+  function completeTask(ind){
+    setCompleted([...completed, list[ind]])
+    let updated = list.filter((item, index) => index != ind)
+    setList(updated)
   }
 
 
   return (
     <>
-        <p id='date'>Date: {d}</p>
-        <hr/>
+      <p id='date'>Date: {d}, Time: {time}</p>
+      <hr />
 
-        <div id="main">
-            <h1>To-Do App</h1>
+      <div id="main">
+        <h1>To-Do App</h1>
 
-            <input 
-            type="text" 
-            value={task}
-            onChange={(event)=>{setTask(event.target.value)}}
-            />
+        <input
+          id="inp"
+          type="text"
+          value={task}
+          onChange={(event) => { setTask(event.target.value) }}
+        />
 
-            
-            
-            <button id='add-btn' onClick={addTask}>Add Task</button>
 
-            {list.map((item, index)=>
+
+        <button id='add-btn' onClick={addTask}>Add Task</button>
+
+        <div id="parent">
+          <div id="child1">
+            <h1>Ongoing Tasks:-</h1>
+            {list.map((item, index) =>
 
             <div className='task-list' key={index}>
               <p>{item}</p>
-              <img src="bin.png" onClick={()=> deleteTask(index)}/>
+
+              <div id='btns'>
+                <img src="check-mark.png" onClick={()=> completeTask(index)}/>
+                <img src="bin.png" onClick={() => deleteTask(index)} />
+              </div>
             </div>
-            
-            )}
+
+          )}
+          </div>
+
+          <div id="child2">
+            <h1>Completed tasks:-</h1>
+
+            {completed.map((item, index) =>
+
+            <div className='task-list' key={index}>
+              <p className='completed-para'>{item}</p>
+            </div>
+
+          )}
+
+          </div>
+
         </div>
+      </div>
     </>
   )
 }
